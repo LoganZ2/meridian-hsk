@@ -546,7 +546,7 @@ function renderKpis() {
   const ep = $('#engine-pill')
   ep.classList.toggle('paused', state.policy.paused)
   $('#engine-dot').className = state.policy.paused ? 'dot dot-paused' : 'dot dot-live'
-  $('#engine-label').textContent = state.policy.paused ? 'VAULT PAUSED' : state.autoRunning ? 'AUTO-TRADING LIVE' : 'AUTONOMOUS ARMED'
+  $('#engine-label').textContent = state.policy.paused ? 'PAUSED' : state.autoRunning ? 'AUTO LIVE' : 'ARMED'
 }
 
 function renderPools() {
@@ -729,7 +729,7 @@ function stopAutoLoop() {
   if (state.autoTimer) clearInterval(state.autoTimer)
   state.autoTimer = null
   const btn = $('#btn-auto-toggle')
-  btn.textContent = '▶ Run Auto Loop'
+  btn.textContent = '▶ Auto Loop'
   btn.classList.remove('active')
 }
 

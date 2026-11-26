@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian HSK — Autonomous Guardrailed AI Trading Terminal · HashKey Chain</title>
+  <meta name="description" content="Autonomous AI trading agent and non-custodial on-chain risk vault for HSKSwap on HashKey Chain (Chain ID 177 / 133)." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Institutional Telemetry Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 17L9 7L14 13L21 5" stroke="#6366F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="21" cy="5" r="2.2" fill="#10B981"/>
+            <path d="M3 20H21" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">MERIDIAN <span class="brand-accent">HSK</span></div>
+          <div class="brand-sub">GUARDRAILED AI TRADING TERMINAL · HASHKEY CHAIN</div>
+        </div>
+      </div>
+
+      <div class="telemetry-pills">
+        <div class="pill pill-rpc" id="rpc-pill">
+          <span class="dot dot-live" id="rpc-dot"></span>
+          <span class="mono" id="rpc-status">SYNCING HSK RPC…</span>
+        </div>
+        <div class="pill mono" id="block-pill">MAINNET #— · TESTNET #—</div>
+        <div class="pill pill-engine" id="engine-pill">
+          <span class="dot dot-live" id="engine-dot"></span>
+          <span id="engine-label">AUTONOMOUS ARMED</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn btn-ghost" id="btn-scan" title="Query live getReserves() from https://mainnet.hsk.xyz">↻ Live RPC Scan</button>
+        <button class="btn btn-ghost" id="btn-auto-toggle">▶ Run Auto Loop</button>
+        <button class="btn btn-primary" id="btn-wallet">Connect HashKey Wallet</button>
+      </div>
+    </header>
+
+    <!-- 5-Column Institutional KPI Ribbon -->
+    <section class="kpi-grid" aria-label="Vault KPI telemetry">
+      <article class="kpi-card">
+        <div class="kpi-label">VAULT EQUITY (NAV)</div>
+        <div class="kpi-value mono" id="kpi-nav">$10,000.00</div>
+        <div class="kpi-sub mono" id="kpi-pnl"><span class="pos">+$0.00 (+0.00%)</span> · Realized + Unrealized</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">LIVE CROSS-DEX SPREAD</div>
+        <div class="kpi-value mono" id="kpi-spread">+135 bps</div>
+        <div class="kpi-sub mono" id="kpi-spread-sub">HyperIndex vs WoofSwap · +75 bps net</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">ON-CHAIN RISK INVARIANTS</div>
+        <div class="kpi-value mono" id="kpi-guards">6 / 6 ARMED</div>
+        <div class="kpi-sub mono" id="kpi-guards-sub">Cap 15% · SL 2.5% · Slip 1.0% · CD 30s</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">DAILY DRAWDOWN BREAKER</div>
+        <div class="kpi-value mono" id="kpi-dd">0.00% <span class="muted">/ 3.00%</span></div>
+        <div class="dd-track"><div class="dd-fill" id="dd-fill"></div></div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">EIP-712 INTENT AUDIT</div>
+        <div class="kpi-value mono" id="kpi-trades">0 FILLS · 0 VETOED</div>
+        <div class="kpi-sub mono" id="kpi-allow">Residual Router Allowance: <span class="pos">0.00</span></div>
+      </article>
+    </section>
+
+    <!-- Main 3-Column Bento Command Cockpit -->
+    <main class="cockpit">
+      <!-- LEFT COLUMN: Chart + Live Pools + Open Positions -->
+      <div class="col-left">
+        <section class="panel panel-chart">
+          <div class="panel-head">
+            <div>
+              <h2>LIVE PERFORMANCE &amp; SPREAD MONITOR</h2>
+              <p class="panel-desc" id="chart-subtitle">HashKey Mainnet WHSK/USDT real-time on-chain telemetry &amp; vault NAV curve</p>
+            </div>
+            <div class="seg-tabs" role="tablist">
+              <button class="seg-btn active" id="tab-equity" data-chart="equity">Equity NAV</button>
+              <button class="seg-btn" id="tab-spread" data-chart="spread">Spread (bps)</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="main-chart" width="640" height="220"></canvas>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>LIVE HASHKEY CHAIN ON-CHAIN POOLS</h2>
+              <p class="panel-desc">Direct JSON-RPC <code>eth_call(getReserves)</code> from <code>mainnet.hsk.xyz</code> (177) + HSKSwap Router (133)</p>
+            </div>
+            <span class="badge badge-indigo mono" id="pool-sync-badge">CHAIN 177 / 133</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Venue &amp; Pair</th>
+                  <th class="num">Reserve 0</th>
+                  <th class="num">Reserve 1</th>
+                  <th class="num">Live Spot</th>
+                  <th class="num">Signal</th>
+                </tr>
+              </thead>
+              <tbody id="pools-tbody">
+                <tr><td colspan="5" class="muted mono">Querying HashKey Mainnet RPC…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="contract-strip mono">
+            <span>HSKSwap Router02 (133): <a href="https://testnet-explorer.hsk.xyz/address/0xa6914E66690c6794244B5f66a09eAEbf66254237" target="_blank" rel="noreferrer">0xa691…4237</a></span>
+            <span>WHSK (177): <a href="https://explorer.hsk.xyz/address/0xB210D2120d57b758EE163cFfb43e73728c471Cf1" target="_blank" rel="noreferrer">0xB210…1Cf1</a></span>
+            <span>USDT (177): <a href="https://explorer.hsk.xyz/address/0xf1b50ed67a9e2cc94ad3c477779e2d4cbfff9029" target="_blank" rel="noreferrer">0xf1b5…9029</a></span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>ACTIVE POSITIONS &amp; REAL-TIME PNL</h2>
+              <p class="panel-desc">Non-custodial vault inventory marked to live HashKey on-chain pool rates</p>
+            </div>
+            <span class="mono muted" id="pos-exposure">Target: WHSK/USDT · WHSK/WETH</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th class="num">Balance</th>
+                  <th class="num">Avg Entry</th>
+                  <th class="num">Live Mark</th>
+                  <th class="num">Stop-Loss</th>
+                  <th class="num">Unrealized PnL</th>
+                </tr>
+              </thead>
+              <tbody id="positions-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- CENTER COLUMN: Conversational AI Trading Copilot -->
+      <section class="panel col-center panel-chat">
+        <div class="panel-head">
+          <div>
+            <h2>CONVERSATIONAL AI TRADING COPILOT</h2>
+            <p class="panel-desc">Inspect positions/PnL, tune risk parameters, scan spreads, or stress-test on-chain guardrails in natural language</p>
+          </div>
+          <span class="badge badge-emerald mono">EIP-712 INTENT ENGINE</span>
+        </div>
+
+        <div class="chat-feed" id="chat-feed" aria-live="polite"></div>
+
+        <div class="quick-prompts" aria-label="Quick judge demo commands">
+          <button class="chip" data-prompt="Show my positions and real-time PnL">Positions &amp; PnL</button>
+          <button class="chip" data-prompt="Scan HSKSwap & cross-DEX spreads right now">Scan Spreads</button>
+          <button class="chip" data-prompt="Set max position to 10%, stop-loss to 2%, cooldown 20s, balanced risk">Tune Risk Policy</button>
+          <button class="chip chip-action" data-prompt="Execute guarded arbitrage trade now">Execute Arb Trade</button>
+          <button class="chip chip-warn" data-prompt="Simulate a 40% oversized trade to test the on-chain risk guardrail">Test 40% Veto</button>
+          <button class="chip chip-danger" data-prompt="Trigger -4% flash crash stop-loss stress test">Flash Crash Stop-Loss</button>
+        </div>
+
+        <form class="chat-form" id="chat-form">
+          <input
+            type="text"
+            id="chat-input"
+            autocomplete="off"
+            placeholder="e.g. Set max position 12%, stop-loss 2%, target WHSK/USDT and scan spreads…"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Send Order</button>
+        </form>
+      </section>
+
+      <!-- RIGHT COLUMN: Risk Guardrail Policy HUD + Immutable EIP-712 Audit Log -->
+      <div class="col-right">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>ON-CHAIN RISK GUARDRAILS</h2>
+              <p class="panel-desc">Synced 2-way with Copilot &amp; <code>MeridianTradingVault.sol</code></p>
+            </div>
+            <button class="btn btn-danger-outline" id="btn-pause">⏸ Pause Vault</button>
+          </div>
+
+          <div class="preset-row" role="group" aria-label="Risk appetite presets">
+            <button class="preset-btn" data-preset="Conservative">Conservative</button>
+            <button class="preset-btn active" data-preset="Balanced">Balanced</button>
+            <button class="preset-btn" data-preset="Aggressive">Aggressive</button>
+          </div>
+
+          <div class="policy-grid">
+            <label class="policy-field">
+              <span>Max Position Cap</span>
+              <div class="range-row">
+                <input type="range" id="rng-max-trade" min="2" max="40" step="1" value="15" />
+                <output class="mono" id="val-max-trade">15%</output>
+              </div>
+            </label>
+            <label class="policy-field">
+              <span>Stop-Loss Threshold</span>
+              <div class="range-row">
+                <input type="range" id="rng-stop-loss" min="0.5" max="10" step="0.5" value="2.5" />
+                <output class="mono" id="val-stop-loss">2.5%</output>
+              </div>
+            </label>
+            <label class="policy-field">
+              <span>Daily Drawdown Breaker</span>
+              <div class="range-row">
+                <input type="range" id="rng-daily-loss" min="1" max="10" step="0.5" value="3.0" />
+                <output class="mono" id="val-daily-loss">3.0%</output>
+              </div>
+            </label>
+            <label class="policy-field">
+              <span>Max Slippage Floor</span>
+              <div class="range-row">
+                <input type="range" id="rng-slippage" min="0.2" max="3" step="0.1" value="1.0" />
+                <output class="mono" id="val-slippage">1.0%</output>
+              </div>
+            </label>
+            <label class="policy-field">
+              <span>Trade Cooldown</span>
+              <div class="range-row">
+                <input type="range" id="rng-cooldown" min="5" max="120" step="5" value="30" />
+                <output class="mono" id="val-cooldown">30s</output>
+              </div>
+            </label>
+          </div>
+
+          <div class="targets-block">
+            <div class="micro-label">ALLOWLISTED TARGET PAIRS</div>
+            <div class="target-chips" id="target-chips">
+              <button class="t-chip active" data-pair="WHSK/USDT">WHSK/USDT</button>
+              <button class="t-chip active" data-pair="WHSK/WETH">WHSK/WETH</button>
+              <button class="t-chip" data-pair="WHSK/USDC">WHSK/USDC</button>
+              <button class="t-chip" data-pair="WBTC/USDT">WBTC/USDT</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel-audit">
+          <div class="panel-head">
+            <div>
+              <h2>EIP-712 DECISION &amp; VETO LOG</h2>
+              <p class="panel-desc">Verifiable intent hashes, spread bps, zero-residual approvals &amp; revert proofs</p>
+            </div>
+            <span class="badge badge-slate mono" id="audit-count">0 EVENTS</span>
+          </div>
+          <div class="audit-list" id="audit-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="mono">MERIDIAN HSK v1.0 · SOLC 0.8.24 · 11/11 EVM &amp; GUARDRAIL INVARIANT TESTS PASSING · MIT LICENSE</div>
+      <div class="footer-links mono">
+        <a href="https://github.com/LoganZ2/meridian-hsk" target="_blank" rel="noreferrer">GitHub Source</a>
+        <span>·</span>
+        <a href="https://app.hskswap.com/?lng=en-US" target="_blank" rel="noreferrer">HSKSwap DEX</a>
+        <span>·</span>
+        <a href="https://explorer.hsk.xyz" target="_blank" rel="noreferrer">HashKey Explorer</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

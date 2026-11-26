@@ -1,0 +1,108 @@
+{
+  "contractName": "MockHSKSwapRouter",
+  "sourceName": "MockHSKSwapRouter.sol",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "tokenIn",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "tokenOut",
+              "type": "address"
+            },
+            {
+              "internalType": "uint24",
+              "name": "fee",
+              "type": "uint24"
+            },
+            {
+              "internalType": "address",
+              "name": "recipient",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "amountIn",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "amountOutMinimum",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint160",
+              "name": "sqrtPriceLimitX96",
+              "type": "uint160"
+            }
+          ],
+          "internalType": "struct IHSKSwapRouter02.ExactInputSingleParams",
+          "name": "params",
+          "type": "tuple"
+        }
+      ],
+      "name": "exactInputSingle",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "amountOut",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "rateE18",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_rateE18",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_slippageBps",
+          "type": "uint256"
+        }
+      ],
+      "name": "setRate",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "simulatedSlippageBps",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x6080604052670de0b6b3a7640000600055600060015534801561002157600080fd5b506103ec806100316000396000f3fe60806040526004361061003f5760003560e01c806304e45aaf146100445780630885162d146100695780633b8aacaf1461007f57806346df2ccb14610095575b600080fd5b6100576100523660046102c8565b6100bd565b60405190815260200160405180910390f35b34801561007557600080fd5b5061005760005481565b34801561008b57600080fd5b5061005760015481565b3480156100a157600080fd5b506100bb6100b03660046102da565b600091909155600155565b005b60006100cc60208301836102fc565b6040516323b872dd60e01b8152336004820152306024820152608084013560448201526001600160a01b0391909116906323b872dd906064016020604051808303816000875af1158015610124573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610148919061032c565b61018f5760405162461bcd60e51b81526020600482015260136024820152721c9bdd5d195c8e881c1d5b1b0819985a5b1959606a1b60448201526064015b60405180910390fd5b6000670de0b6b3a764000060005484608001356101ac9190610364565b6101b69190610381565b90506127106001546127106101cb91906103a3565b6101d59083610364565b6101df9190610381565b91506101f160408401602085016102fc565b6001600160a01b031663a9059cbb61020f60808601606087016102fc565b6040516001600160e01b031960e084901b1681526001600160a01b039091166004820152602481018590526044016020604051808303816000875af115801561025c573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610280919061032c565b6102c25760405162461bcd60e51b81526020600482015260136024820152721c9bdd5d195c8e881c1d5cda0819985a5b1959606a1b6044820152606401610186565b50919050565b600060e082840312156102c257600080fd5b600080604083850312156102ed57600080fd5b50508035926020909101359150565b60006020828403121561030e57600080fd5b81356001600160a01b038116811461032557600080fd5b9392505050565b60006020828403121561033e57600080fd5b8151801515811461032557600080fd5b634e487b7160e01b600052601160045260246000fd5b808202811582820484141761037b5761037b61034e565b92915050565b60008261039e57634e487b7160e01b600052601260045260246000fd5b500490565b8181038181111561037b5761037b61034e56fea26469706673582212200e7fbb3034fd5df3d376a74d40c93bafc69ae6d969aebea98cf00034ff6045b464736f6c63430008180033",
+  "bytecodeBytes": 1053
+}
